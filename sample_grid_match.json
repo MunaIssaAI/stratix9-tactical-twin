@@ -1,0 +1,12 @@
+{
+  "map_name": "HAVEN",
+  "round_time_left": 28,
+  "spike_planted": true,
+  "players": [
+    {"id": "c9_1", "name": "OXY", "team": "Cloud9", "agent": "Neon", "role": "Duelist", "x": 48.0, "y": 32.0, "hp": 100, "abilities_left": 2, "stress_index": 0.15, "economy_credits": 5100},
+    {"id": "c9_2", "name": "Xeppaa", "team": "Cloud9", "agent": "Breach", "role": "Initiator", "x": 42.0, "y": 40.0, "hp": 85, "abilities_left": 3, "stress_index": 0.20, "economy_credits": 4600},
+    {"id": "c9_3", "name": "vanity", "team": "Cloud9", "agent": "Astra", "role": "Controller", "x": 55.0, "y": 25.0, "hp": 100, "abilities_left": 2, "stress_index": 0.18, "economy_credits": 4300},
+    {"id": "opp_1", "name": "OPP_Jett", "team": "Opponent", "agent": "Jett", "role": "Duelist", "x": 58.0, "y": 38.0, "hp": 65, "abilities_left": 0, "stress_index": 0.84, "economy_credits": 2400},
+    {"id": "opp_2", "name": "OPP_Omen", "team": "Opponent", "agent": "Omen", "role": "Controller", "x": 78.0, "y": 65.0, "hp": 100, "abilities_left": 1, "stress_index": 0.55, "economy_credits": 3200}
+  ]
+}
