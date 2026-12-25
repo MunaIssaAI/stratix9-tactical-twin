@@ -94,7 +94,7 @@ stratix9-tactical-twin/
 ├── main.py                  # FastAPI Backend, 2FA Security, AI Tactical Engine & 3D Cross-Platform UI
 ├── requirements.txt         # FastAPI, Uvicorn, Pydantic, Python-Multipart
 ├── sample_grid_match.json   # Verified GRID VALORANT Match Snapshot (HAVEN)
-├── LICENSE                  # MIT Open-Source License
+├── LICENSE                  # MIT Open-Source License (Muna Khader Issa)
 └── README.md                # Comprehensive Architecture & Hackathon Documentation
 ```
 
