@@ -293,51 +293,203 @@ def build_ui_html(authenticated: bool) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>STRATIX-9 // Cross-Platform 3D Command Engine</title>
 <style>
+  @import url('https://googleapis.com');
+
+
   :root {{
-    --bg-void: #02040a;
-    --hud-glass: rgba(10, 16, 32, 0.88);
+    --bg-obsidian: #03050c;
+    --hud-royal: rgba(8, 12, 26, 0.92);
     --c9-cyan: #00aeef;
-    --c9-glow: rgba(0, 174, 239, 0.6);
-    --gold-royal: #fbbf24;
-    --violet-core: #8b5cf6;
-    --crimson-alert: #ff2a55;
+    --c9-glow: rgba(0, 174, 239, 0.55);
+    --gold-royal: #f5c542;
+    --gold-deep: #b45309;
+    --gold-glow: rgba(245, 197, 66, 0.45);
+    --violet-core: #7c3aed;
+    --crimson-alert: #f43f5e;
     --emerald-ok: #10b981;
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
   }}
   * {{ box-sizing: border-box; }}
   body {{
-    margin: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-    background: radial-gradient(circle at top, #0c1938 0%, var(--bg-void) 65%);
-    color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-obsidian);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 15% 20%, rgba(0, 174, 239, 0.14) 0%, transparent 40%),
+      linear-gradient(rgba(245, 197, 66, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 197, 66, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
   }}
   .ticker-bar {{
-    position: relative; z-index: 3; background: rgba(0, 174, 239, 0.14);
-    border-bottom: 1px solid rgba(0, 174, 239, 0.35); padding: 5px 24px;
-    font-size: 11px; font-weight: 700; color: var(--c9-cyan);
-    display: flex; justify-content: space-between; letter-spacing: 0.7px; flex-wrap: wrap; gap: 8px;
+    position: relative; z-index: 3;
+    background: linear-gradient(90deg, rgba(3,5,12,0.98), rgba(245,197,66,0.16), rgba(0,174,239,0.16), rgba(3,5,12,0.98));
+    border-bottom: 1px solid rgba(245, 197, 66, 0.4);
+    padding: 6px 26px; font-size: 11px; font-weight: 800; color: var(--gold-royal);
+    display: flex; justify-content: space-between; letter-spacing: 1.1px; flex-wrap: wrap; gap: 8px;
+    text-transform: uppercase;
   }}
   header {{
-    position: relative; z-index: 3; background: rgba(5, 9, 20, 0.94); backdrop-filter: blur(16px);
-    padding: 12px 26px; border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+    position: relative; z-index: 3;
+    background: rgba(4, 7, 17, 0.95);
+    backdrop-filter: blur(22px);
+    padding: 14px 28px;
+    border-bottom: 1px solid rgba(245, 197, 66, 0.42);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   }}
-  .brand-wrap {{ display: flex; align-items: center; gap: 12px; }}
+  .brand-wrap {{ display: flex; align-items: center; gap: 14px; }}
   .emblem {{
-    width: 40px; height: 40px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--c9-cyan), var(--violet-core), var(--gold-royal));
-    box-shadow: 0 0 25px var(--c9-glow); display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 17px; color: #fff;
+    width: 44px; height: 44px; border-radius: 14px;
+    background: linear-gradient(135deg, #fde047 0%, var(--gold-royal) 45%, var(--c9-cyan) 100%);
+    border: 1.5px solid #fef08a;
+    box-shadow: 0 0 28px var(--gold-glow), inset 0 0 10px rgba(255,255,255,0.65);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif; font-weight: 900; font-size: 18px; color: #050814;
   }}
   .shield-pill {{
-    background: rgba(16, 185, 129, 0.15); border: 1px solid var(--emerald-ok);
-    color: #6ee7b7; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(245, 197, 66, 0.14));
+    border: 1px solid rgba(245, 197, 66, 0.55);
+    color: #fde68a; padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.6px; box-shadow: 0 0 15px rgba(245, 197, 66, 0.18);
   }}
   select.hud-select {{
-    background: rgba(15, 23, 42, 0.96); color: var(--gold-royal);
-    border: 1px solid rgba(251, 191, 36, 0.5); padding: 6px 11px;
-    border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; outline: none;
+    background: rgba(10, 15, 30, 0.96); color: var(--gold-royal);
+    border: 1px solid rgba(245, 197, 66, 0.55); padding: 7px 13px;
+    border-radius: 10px; font-weight: 800; font-size: 12px; cursor: pointer; outline: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
   }}
+  #authPortal {{ position: relative; z-index: 2; flex: 1; display: {auth_display}; align-items: center; justify-content: center; padding: 24px; }}
+  .auth-card {{
+    width: 100%; max-width: 460px;
+    background: linear-gradient(165deg, rgba(14, 21, 42, 0.96) 0%, rgba(5, 8, 18, 0.98) 100%);
+    border: 1.5px solid rgba(245, 197, 66, 0.55);
+    border-radius: 24px; padding: 36px;
+    box-shadow: 0 35px 80px rgba(0,0,0,0.92), 0 0 55px rgba(245, 197, 66, 0.2), inset 0 1px 0 rgba(255,255,255,0.14);
+  }}
+  .tab-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }}
+  .tab-btn {{
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(148, 163, 184, 0.25); color: var(--text-muted);
+    padding: 11px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.25s;
+  }}
+  .tab-btn.active {{
+    background: linear-gradient(135deg, rgba(245,197,66,0.24), rgba(0,174,239,0.22));
+    border-color: var(--gold-royal); color: #fef08a; box-shadow: 0 0 18px rgba(245,197,66,0.22);
+  }}
+  input[type="text"] {{
+    width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(245, 197, 66, 0.4);
+    background: #040711; color: #fff; font-size: 14px; margin-bottom: 15px; outline: none; transition: 0.2s;
+  }}
+  input[type="text"]:focus {{ border-color: var(--gold-royal); box-shadow: 0 0 18px var(--gold-glow); }}
+  .btn-apex {{
+    width: 100%; padding: 14px; border: none; border-radius: 12px; font-weight: 900; font-size: 14px;
+    letter-spacing: 0.6px; text-transform: uppercase;
+    color: #050814; cursor: pointer;
+    background: linear-gradient(90deg, #fde047 0%, var(--gold-royal) 50%, #38bdf8 100%);
+    box-shadow: 0 8px 28px rgba(245, 197, 66, 0.45); transition: transform 0.15s, box-shadow 0.2s;
+  }}
+  .btn-apex:hover {{ transform: translateY(-1px); box-shadow: 0 12px 34px rgba(245, 197, 66, 0.65); }}
+  #warRoom {{
+    position: relative; z-index: 2; display: {dash_display};
+    grid-template-columns: 1.5fr 1fr; gap: 22px; padding: 20px 28px; flex: 1;
+  }}
+  .hud-panel {{
+    background: linear-gradient(180deg, rgba(12, 18, 36, 0.93) 0%, rgba(5, 8, 18, 0.97) 100%);
+    border: 1px solid rgba(245, 197, 66, 0.35);
+    border-radius: 20px; padding: 20px;
+    display: flex; flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.08);
+  }}
+  .perspective-wrapper {{ perspective: 1100px; flex: 1; display: flex; flex-direction: column; }}
+  .radar-stage {{
+    position: relative; flex: 1; min-height: 460px; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(circle at center, #0e2046 0%, #040711 100%);
+    border: 1.5px solid rgba(245, 197, 66, 0.52);
+    box-shadow: inset 0 0 40px rgba(0, 174, 239, 0.22);
+    cursor: crosshair; touch-action: none;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
+    will-change: transform;
+  }}
+  .radar-stage.view-3d {{
+    transform: rotateX(34deg) scale(0.95);
+    box-shadow: 0 35px 70px rgba(245, 197, 66, 0.32), inset 0 0 40px rgba(0, 174, 239, 0.32);
+  }}
+  #radarCanvas {{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }}
+  .zone-tag {{
+    position: absolute; font-family: 'Cinzel', serif; font-size: 21px; font-weight: 900; letter-spacing: 4px;
+    color: rgba(245, 197, 66, 0.22); pointer-events: none;
+  }}
+  .op-token {{
+    position: absolute; width: 44px; height: 44px; border-radius: 50%;
+    transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; cursor: grab; user-select: none; z-index: 5;
+    touch-action: none; will-change: left, top, transform;
+    transition: left 0.25s ease-out, top 0.25s ease-out, transform 0.25s ease;
+  }}
+  .radar-stage.view-3d .op-token {{
+    transform: translate(-50%, -65%) rotateX(-28deg) scale(1.1);
+    box-shadow: 0 16px 22px rgba(0, 0, 0, 0.9), 0 0 25px rgba(245, 197, 66, 0.88);
+  }}
+  .op-token.dragging {{ transition: none !important; cursor: grabbing; z-index: 20; }}
+  .c9-token {{
+    background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 65%, #1e3a8a 100%);
+    color: #fff; border: 2px solid #fef08a; box-shadow: 0 0 22px rgba(0, 174, 239, 0.95);
+  }}
+  .opp-token {{
+    background: radial-gradient(circle at 30% 30%, #fb7185, #e11d48 65%, #881337 100%);
+    color: #fff; border: 2px solid #ffe4e6; box-shadow: 0 0 22px rgba(244, 63, 94, 0.95);
+  }}
+  .op-hud {{
+    position: absolute; top: 47px; background: rgba(4, 7, 17, 0.95);
+    border: 1px solid rgba(245, 197, 66, 0.5); padding: 3px 8px; border-radius: 7px;
+    font-size: 10px; font-weight: 700; white-space: nowrap; color: #fef9c3; pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+  }}
+  .toolbar {{ display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 15px; font-size: 12.5px; }}
+  .btn-outline {{
+    background: rgba(245, 197, 66, 0.08); border: 1px solid rgba(245, 197, 66, 0.5); color: #fef3c7;
+    padding: 8px 12px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 11.5px; transition: 0.2s;
+  }}
+  .btn-outline:hover, .btn-outline.active-3d {{
+    background: linear-gradient(135deg, var(--gold-royal), #f59e0b);
+    color: #050814; border-color: #fef08a; box-shadow: 0 0 18px var(--gold-glow);
+  }}
+  .btn-ai {{
+    background: linear-gradient(90deg, #fde047 0%, var(--gold-royal) 50%, var(--c9-cyan) 100%);
+    border: none; color: #050814; padding: 9px 15px; border-radius: 10px;
+    cursor: pointer; font-weight: 900; font-size: 11.5px; box-shadow: 0 0 22px var(--gold-glow);
+  }}
+  .prob-track {{ width: 100%; height: 18px; background: rgba(244, 63, 94, 0.85); border: 1px solid rgba(245, 197, 66, 0.4); border-radius: 9px; overflow: hidden; margin: 10px 0; }}
+  .prob-fill {{ height: 100%; background: linear-gradient(90deg, var(--c9-cyan), var(--emerald-ok), var(--gold-royal)); transition: width 0.35s ease; }}
+  .kpi-grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }}
+  .kpi-card {{
+    background: rgba(245, 197, 66, 0.05); border: 1px solid rgba(245, 197, 66, 0.25);
+    border-radius: 12px; padding: 11px; text-align: center;
+  }}
+  .econ-banner {{
+    background: linear-gradient(90deg, rgba(245, 197, 66, 0.16), rgba(0, 174, 239, 0.12));
+    border: 1px solid rgba(245, 197, 66, 0.5);
+    color: #fde047; padding: 8px 14px; border-radius: 10px; font-size: 12px;
+    font-weight: 800; display: flex; justify-content: space-between; margin-bottom: 10px;
+  }}
+  .insight-item {{
+    background: linear-gradient(90deg, rgba(245, 197, 66, 0.12), rgba(0, 174, 239, 0.08));
+    border-inline-start: 3px solid var(--gold-royal); padding: 11px 13px; border-radius: 8px;
+    margin-bottom: 9px; font-size: 12.5px; line-height: 1.5; color: #f8fafc;
+  }}
+  @media (max-width: 900px) {{
+    #warRoom {{ grid-template-columns: 1fr; padding: 12px; }}
+    .radar-stage {{ min-height: 360px; }}
+  }}
+</style>
+
   #authPortal {{ position: relative; z-index: 2; flex: 1; display: {auth_display}; align-items: center; justify-content: center; padding: 24px; }}
   .auth-card {{
     width: 100%; max-width: 450px; background: var(--hud-glass);
