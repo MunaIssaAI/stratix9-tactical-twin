@@ -100,7 +100,14 @@ stratix9-tactical-twin/
 
 ---
 
+## 📜 Author & Intellectual Property Notice
+
 <div align="center">
-  <strong>Engineered for Cloud9 x JetBrains: Sky's The Limit Hackathon 2026</strong><br>
-  <sub>Built with Python, FastAPI, GRID Telemetry & JetBrains PyCharm</sub>
+
+**Created & Architected by: Muna Khader Issa ([MunaIssaAI](https://github.com))**  
+*Cybersecurity Analyst & AI Systems Architect — Amman, Jordan*
+
+**Copyright © 2026 Muna Khader Issa. All Rights Reserved.**  
+*Original architecture, proprietary tactical algorithms (`STRATIX-9`), and 3D Sovereign Command Engine design are the intellectual property of **Muna Khader Issa**, licensed under the [MIT License](LICENSE) for the **Cloud9 x JetBrains: Sky's The Limit Hackathon 2026**.*
+
 </div>
