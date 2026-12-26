@@ -936,12 +936,16 @@ function speakBrief() {{
   window.speechSynthesis.cancel();
   const lMap = {{ en: 'en-US', ar: 'ar-SA', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ja: 'ja-JP', ko: 'ko-KR', tr: 'tr-TR' }};
   const lang = document.getElementById('langPicker').value || 'en';
-  const primaryMsg = insightsList.at(0) || '';
-  const u = new SpeechSynthesisUtterance(`Cloud9 round win probability is ${{document.getElementById('winProbTxt').innerText}}. ${{primaryMsg}}`);
-  u.lang = lMap[lang] || 'en-US';
-  u.rate = 1.02;
-  window.speechSynthesis.speak(u);
+  const latestInsight = insightsList.find(m => m.includes('CLUTCH') || m.includes('AUTONOMOUS') || m.includes('BREACH') || m.includes('POST-PLANT')) || insightsList[insightsList.length - 1] || '';
+  const textToSpeak = `${{latestInsight}}. Win probability is ${{document.getElementById('winProbTxt').innerText}}.`;
+  setTimeout(() => {{
+    const u = new SpeechSynthesisUtterance(textToSpeak);
+    u.lang = lMap[lang] || 'en-US';
+    u.rate = 1.02;
+    window.speechSynthesis.speak(u);
+  }}, 120);
 }}
+
 
 async function uploadGrid() {{
   const inp = document.getElementById('gridFile');
