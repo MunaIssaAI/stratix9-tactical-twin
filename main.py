@@ -1037,8 +1037,12 @@ window.addEventListener('keydown', (e) => {{
 
 {init_js}
 </script>
+<footer style="text-align:center; padding:12px 20px; font-size:11px; color:#94a3b8; border-top:1px solid rgba(251,191,36,0.25); background:rgba(3,5,12,0.92);">
+  Engineered &amp; Architected by <strong style="color:#fbbf24;">Muna Khader Issa (MunaIssaAI)</strong> &bull; Copyright &copy; 2026 All Rights Reserved &bull; Cloud9 x JetBrains Hackathon
+</footer>
 </body>
 </html>"""
+
 
 if __name__ == "__main__":
     import uvicorn
